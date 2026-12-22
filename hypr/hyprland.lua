@@ -126,6 +126,7 @@ hl.config({
 		cm_enabled = false, -- no color-management protocol: apps never see HDR support
 		cm_auto_hdr = 0, -- never auto-switch to HDR on fullscreen (SDR everywhere)
 		send_content_type = true,
+		direct_scanout = 1, -- fullscreen apps go straight to the display, skipping compositing
 	},
 
 	misc = {
