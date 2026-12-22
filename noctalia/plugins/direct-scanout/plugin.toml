@@ -1,0 +1,12 @@
+id           = "tymurd/direct-scanout"
+name         = "Direct Scanout"
+version      = "1.0.0"
+plugin_api   = 24 # argument-array runAsync
+author       = "tymurd"
+icon         = "bolt"
+description  = "Shows which monitors Hyprland is currently using direct scanout on."
+dependencies = ["hyprland"]
+
+[[widget]]
+id    = "indicator"
+entry = "widget.luau"

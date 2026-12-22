@@ -8,7 +8,7 @@ accents — no stray hues) and a topographic contour wallpaper.
 
 ```
 hypr/       Hyprland Lua config (hyprland.lua), hyprlock.conf, xdph.conf, scripts
-noctalia/   noctalia shell config.toml + Monochrome palette (Hyprland session)
+noctalia/   noctalia shell config.toml + Monochrome palette + direct-scanout bar plugin (Hyprland session)
 sway/       sway config + scripts
 waybar/     waybar config.jsonc + style.css + scripts
 foot/       foot terminal config

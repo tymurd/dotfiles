@@ -32,6 +32,8 @@ margin_ends = 0
 shadow = false
 thickness = 25
 widget_spacing = 16
+# noctalia's default list plus direct-scanout.
+end = [ "direct-scanout", "media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session" ]
 
 # Bar only on HDMI-A-2: hidden on the other two monitors.
 [bar.default.monitor.DP-1]
@@ -43,6 +45,32 @@ enabled = false
 # The only bar is on HDMI-A-2, so its workspaces widget covers all three monitors.
 [widget.workspaces]
 monitors = [ "DP-1", "DP-2", "HDMI-A-2" ]
+
+# Lights up while Hyprland is using direct scanout (plugins/direct-scanout).
+[widget.direct-scanout]
+type = "tymurd/direct-scanout:indicator"
+
+[plugins]
+enabled = [ "tymurd/direct-scanout" ]
+
+# official/community are noctalia's built-in sources; dotfiles is the plugins/ dir here.
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "dotfiles"
+kind = "path"
+location = "~/.config/noctalia/plugins"
+enabled = true
 
 [desktop_widgets]
 enabled = false

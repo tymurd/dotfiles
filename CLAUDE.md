@@ -79,7 +79,9 @@ default solid background (a transparent capsule-only bar was tried and dropped).
 matching hyprland's zero rounding/gaps/border; change them together. The bar also shows only on
 `HDMI-A-2` here, via `[bar.default.monitor.<output>]` overrides that disable it on `DP-1` and
 `DP-2`; `[widget.workspaces] monitors` lists all three outputs so that one bar covers every
-monitor's workspaces. `main` keeps the laptop's rounded version. GUI changes go to
+monitor's workspaces. `plugins/direct-scanout` is a small local plugin (Luau, polls
+`hyprctl -j monitors` every 2 s): bright bolt + monitor name while direct scanout is active, dim
+crossed-out bolt otherwise, block reasons in the tooltip. `main` keeps the laptop's rounded version. GUI changes go to
 `~/.local/state/noctalia/settings.toml`, which overrides this file, so check it if a repo value
 seems ignored.
 
