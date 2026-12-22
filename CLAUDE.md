@@ -76,8 +76,9 @@ primary `#cccccc`, terminal block = foot's ANSI ramp). Amber `#c9a26d` is the on
 tertiary and error since the palette has no red. `config.toml` selects it; the bar keeps noctalia's
 default solid background (a transparent capsule-only bar was tried and dropped). On this branch
 (`desktop-configs`) everything is flat: bar radius, screen corners and shell animations are off,
-matching hyprland's zero rounding/gaps/border; change them together. `main` keeps the laptop's
-rounded version. GUI changes go to
+matching hyprland's zero rounding/gaps/border; change them together. The bar also shows only on
+`HDMI-A-2` here, via `[bar.default.monitor.<output>]` overrides that disable it on `DP-1` and
+`DP-2`. `main` keeps the laptop's rounded version. GUI changes go to
 `~/.local/state/noctalia/settings.toml`, which overrides this file, so check it if a repo value
 seems ignored.
 
