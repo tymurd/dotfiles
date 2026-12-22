@@ -11,23 +11,33 @@ shell_mode = "dark"
 font_family = "JetBrainsMono Nerd Font"
 polkit_agent = true # polkit-gnome exec is commented out in hyprland.lua
 setup_wizard_enabled = false
+# Flat desktop look: matches hyprland's rounding/gaps/border = 0 and animations off.
+corner_radius_scale = 0.0
 
-# Concentric with the windows: hyprland rounding (16) + gaps_out (12) = 28,
-# so the screen edge curve runs parallel to a tiled window's corner.
+[shell.animation]
+enabled = false
+
 [shell.screen_corners]
-enabled = true
-size = 28
+enabled = false
 
-# Bar corners match hyprland window rounding (16); per-corner keys default to 12 and
-# override `radius`, so they're set too. Pills inside the bar (workspaces, capsules when
-# enabled): 0.76 × 34 ≈ 26px tall → 4px from the bar edge → 16 − 4 = 12.
+# Per-corner keys default to 12 and override `radius`, so they're set too.
 [bar.default]
-radius = 16
-radius_top_left = 16
-radius_top_right = 16
-radius_bottom_left = 16
-radius_bottom_right = 16
-capsule_radius = 12
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+margin_ends = 0
+shadow = false
+thickness = 25
+widget_spacing = 16
+
+[desktop_widgets]
+enabled = false
+
+[lockscreen_widgets]
+enabled = false
 
 # Topowall contour wallpaper from this repo (swaybg used to draw it; noctalia owns it now).
 [wallpaper.default]

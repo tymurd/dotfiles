@@ -8,16 +8,8 @@ hl.monitor({
 	mode = "2560x1600@120",
 	position = "auto",
 	scale = 1,
+	supports_hdr = -1, -- force HDR off
 	vrr = 1,
-	-- Panel (AUO 0xE495) EDID: 10 bpc, DCI-P3-ish primaries, BT2020 + SMPTE ST2084 (PQ),
-	-- ~507 nits max/frame-avg, 0.39 nits min.
-	bitdepth = 10,
-	cm = "edid", -- SDR desktop uses the panel's real (P3) primaries instead of clamping to sRGB
-	supports_hdr = 1,
-	supports_wide_color = 1,
-	max_luminance = 500,
-	max_avg_luminance = 500,
-	min_luminance = 0.4,
 })
 
 -- Desktop monitors (layout mirrors ~/.config/sway/config)
@@ -26,6 +18,7 @@ hl.monitor({
 	mode = "2560x1440@144",
 	position = "1920x150",
 	scale = 1,
+	supports_hdr = -1, -- force HDR off
 	vrr = 1, -- adaptive_sync on
 })
 
@@ -34,6 +27,7 @@ hl.monitor({
 	mode = "1920x1080@60",
 	position = "0x0",
 	scale = 1,
+	supports_hdr = -1, -- force HDR off
 })
 
 hl.monitor({
@@ -41,6 +35,7 @@ hl.monitor({
 	mode = "1920x1080@60",
 	position = "0x1080",
 	scale = 1,
+	supports_hdr = -1, -- force HDR off
 })
 
 hl.monitor({
@@ -48,6 +43,7 @@ hl.monitor({
 	mode = "preferred",
 	position = "auto",
 	scale = 1,
+	supports_hdr = -1, -- force HDR off
 })
 
 -- Workspace -> monitor mapping (same as sway): 1,4 main; 2,5 top-left; 3,6 bottom-left
@@ -87,10 +83,10 @@ end)
 
 hl.config({
 	general = {
-		gaps_in = 3,
-		gaps_out = 6,
+		gaps_in = 0, -- 3
+		gaps_out = 0, -- 6
 
-		border_size = 1,
+		border_size = 0, -- 1
 
 		col = {
 			active_border = "rgba(ffffffff)",
@@ -103,7 +99,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 16,
+		rounding = 0, -- 16
 		shadow = {
 			enabled = false,
 			range = 4,
@@ -119,7 +115,7 @@ hl.config({
 	},
 
 	animations = {
-		enabled = true,
+		enabled = false, -- true
 	},
 
 	dwindle = {
@@ -127,8 +123,8 @@ hl.config({
 	},
 
 	render = {
-		cm_enabled = true,
-		cm_auto_hdr = 2, -- switch to HDR (using EDID primaries) when a fullscreen app sends HDR content
+		cm_enabled = false, -- no color-management protocol: apps never see HDR support
+		cm_auto_hdr = 0, -- never auto-switch to HDR on fullscreen (SDR everywhere)
 		send_content_type = true,
 	},
 
@@ -258,3 +254,29 @@ hl.bind(
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+
+-- Unity editor (XWayland) never closes its 575x575 "Unity" splash and ignores
+-- close requests, leaving a black floating window. Once the main editor window
+-- exists (title "Unity - <project> ..."), park the splash on a hidden special workspace.
+local function hideUnitySplash()
+	local editorUp = false
+	for _, w in ipairs(hl.get_windows()) do
+		if tostring(w.class):match("^Unity%-") and tostring(w.title):match("^Unity %- ") then
+			editorUp = true
+		end
+	end
+	if not editorUp then
+		return
+	end
+	for _, w in ipairs(hl.get_windows()) do
+		if w.title == "Unity" and tostring(w.class):match("^Unity%-") then
+			hl.dispatch(hl.dsp.window.move({ workspace = "special:unityjunk", window = w, follow = false }))
+		end
+	end
+end
+hl.on("window.open", function()
+	pcall(hideUnitySplash)
+end)
+hl.on("window.title", function()
+	pcall(hideUnitySplash)
+end)

@@ -74,9 +74,10 @@ not perfectly matching the rest of the theme.
 roles (surface `#111111`, surface_container `#1a1a1a`, hover `#242424`, outline_variant `#2e2e2e`,
 primary `#cccccc`, terminal block = foot's ANSI ramp). Amber `#c9a26d` is the only hue, used for
 tertiary and error since the palette has no red. `config.toml` selects it; the bar keeps noctalia's
-default solid background (a transparent capsule-only bar was tried and dropped). Screen corners are
-`size = 28` = hyprland `rounding` (16) + `gaps_out` (12), so they're concentric with tiled window
-corners; change them together. GUI changes go to
+default solid background (a transparent capsule-only bar was tried and dropped). On this branch
+(`desktop-configs`) everything is flat: bar radius, screen corners and shell animations are off,
+matching hyprland's zero rounding/gaps/border; change them together. `main` keeps the laptop's
+rounded version. GUI changes go to
 `~/.local/state/noctalia/settings.toml`, which overrides this file, so check it if a repo value
 seems ignored.
 
